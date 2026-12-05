@@ -112,6 +112,24 @@
 	};
 };
 
+#ifdef CONFIG_TFABOOT
+&{/firmware} {
+	bootph-all;
+};
+
+&optee {
+	bootph-all;
+};
+
+&scmi {
+	bootph-all;
+};
+
+&scmi_clk {
+	bootph-all;
+};
+#endif
+
 #if !defined(CONFIG_TFABOOT)
 &cpu0 {
 	nvmem-cells = <&part_number_otp>;

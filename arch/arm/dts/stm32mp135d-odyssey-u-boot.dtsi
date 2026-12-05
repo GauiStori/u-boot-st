@@ -34,6 +34,11 @@
 	status = "disabled";
 };
 
+/* Odyssey U-Boot does not use the LTDC display. */
+&ltdc {
+	status = "disabled";
+};
+
 &panel_rgb {
 	compatible = "rocktech,rk043fn48h","simple-panel";
 
@@ -60,15 +65,37 @@
 };
 
 &uart4 {
+	bootph-all;
 	u-boot,dm-pre-reloc;
 };
 
 &uart4_pins_a {
+	bootph-all;
 	u-boot,dm-pre-reloc;
 	pins1 {
+		bootph-all;
 		u-boot,dm-pre-reloc;
 	};
 	pins2 {
+		bootph-all;
 		u-boot,dm-pre-reloc;
 	};
+};
+
+&pinctrl {
+	bootph-all;
+	u-boot,dm-pre-reloc;
+};
+
+&gpioa {
+	bootph-all;
+};
+
+&gpioe {
+	bootph-all;
+};
+
+&rcc {
+	bootph-all;
+	u-boot,dm-pre-reloc;
 };
